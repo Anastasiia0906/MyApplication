@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MyApplicationApp(moodViewModel: MoodViewModel) {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.COUNTER) }
+    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.CLASSES) }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -71,8 +71,8 @@ fun MyApplicationApp(moodViewModel: MoodViewModel) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val modifier = Modifier.padding(innerPadding)
             when (currentDestination) {
-                AppDestinations.COUNTER -> CounterScreen(modifier)
-                AppDestinations.TIPS -> TipsScreen(modifier)
+                AppDestinations.CLASSES -> ClassesScreen(modifier)
+                AppDestinations.STUDY -> StudyScreen(modifier)
                 AppDestinations.MOOD -> MoodScreen(
                     mood = moodViewModel.mood,
                     onNextMood = moodViewModel::nextMood,
@@ -87,38 +87,38 @@ enum class AppDestinations(
     val label: String,
     val icon: Int,
 ) {
-    COUNTER("Лічильник", R.drawable.ic_home),
-    TIPS("Поради", R.drawable.ic_favorite),
-    MOOD("Настрій", R.drawable.ic_account_box),
+    CLASSES("Пари", R.drawable.ic_school),
+    STUDY("Навчання", R.drawable.ic_lightbulb),
+    MOOD("Настрій", R.drawable.ic_mood),
 }
 
-/** Стан у remember: після повороту екрана лічильник знову дорівнює 0. */
+/** Стан у remember: після повороту екрана кількість пар знову дорівнює 0. */
 @Composable
-fun CounterScreen(modifier: Modifier = Modifier) {
-    var count by remember { mutableIntStateOf(0) }
+fun ClassesScreen(modifier: Modifier = Modifier) {
+    var classesPassed by remember { mutableIntStateOf(0) }
 
     Column(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Натиснуто: $count", style = MaterialTheme.typography.displaySmall)
-        Button(onClick = { count++ }) {
-            Text("Додати 1")
+        Text(text = "Минуло пар: $classesPassed", style = MaterialTheme.typography.displaySmall)
+        Button(onClick = { classesPassed++ }) {
+            Text("Пара закінчилась")
         }
     }
 }
 
 private val tips = listOf(
-    "Роби перерву щогодини",
-    "Зберігай код у git",
-    "Пий більше води",
-    "Перевіряй застосунок у двох орієнтаціях",
+    "Роби перерву після кожної пари",
+    "Зберігай лабораторні в git",
+    "Готуйся до сесії заздалегідь",
+    "Повторюй конспект перед сном",
 )
 
 /** Стан у rememberSaveable: після повороту екрана порада залишається тією самою. */
 @Composable
-fun TipsScreen(modifier: Modifier = Modifier) {
+fun StudyScreen(modifier: Modifier = Modifier) {
     var tipIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
@@ -150,7 +150,7 @@ fun MoodScreen(mood: String, onNextMood: () -> Unit, modifier: Modifier = Modifi
         horizontalAlignment = Alignment.End
     ) {
         Text(
-            text = "Мій настрій: $mood",
+            text = "Настрій сьогодні: $mood",
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.End
         )
@@ -165,14 +165,14 @@ fun MoodScreen(mood: String, onNextMood: () -> Unit, modifier: Modifier = Modifi
 
 @Preview(showBackground = true)
 @Composable
-fun CounterScreenPreview() {
-    MyApplicationTheme { CounterScreen() }
+fun ClassesScreenPreview() {
+    MyApplicationTheme { ClassesScreen() }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun TipsScreenPreview() {
-    MyApplicationTheme { TipsScreen() }
+fun StudyScreenPreview() {
+    MyApplicationTheme { StudyScreen() }
 }
 
 @Preview(showBackground = true)

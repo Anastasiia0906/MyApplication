@@ -1,6 +1,6 @@
-# My Application
+# День студента
 
-Навчальний Android-застосунок на Kotlin і Jetpack Compose, створений із шаблону Navigation UI Activity.
+Навчальний Android-застосунок на Kotlin і Jetpack Compose, створений із шаблону Navigation UI Activity. Вкладки: «Пари» (лічильник), «Навчання» (поради), «Настрій».
 
 Поведінку перевірено на емуляторі Medium Phone (API 37.2).
 
